@@ -40,7 +40,7 @@ function runDotClass(run: RunSummary): string {
   if (run.status !== 'completed') return 'bg-cyan-400';
   if (run.conclusion === 'success') return 'bg-emerald-500';
   if (run.conclusion === 'failure' || run.conclusion === 'timed_out') return 'bg-red-500';
-  return 'bg-zinc-500';
+  return 'bg-text-tertiary';
 }
 
 function runLabel(run: RunSummary): string {
@@ -60,12 +60,12 @@ function runLabel(run: RunSummary): string {
   }
 }
 
-const cardClass = 'bg-zinc-50 dark:bg-zinc-900/55 border border-zinc-200 dark:border-zinc-800 rounded-lg';
-const statLabel = 'text-[11px] font-medium text-zinc-500 dark:text-zinc-400 truncate';
+const cardClass = 'bg-fill-subtle border border-border-alpha-14 rounded-item';
+const statLabel = 'text-[11px] font-medium text-text-tertiary truncate';
 const statValue =
-  'text-sm sm:text-[15px] font-mono font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums mt-0.5 truncate';
+  'text-sm sm:text-[15px] font-mono font-semibold text-text-primary tabular-nums mt-0.5 truncate';
 const powerBtn =
-  'h-8 w-full px-1.5 sm:px-3 rounded text-white font-medium inline-flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer transition-colors whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed';
+  'h-8 w-full px-1.5 sm:px-3 rounded-control text-white font-medium inline-flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer transition-[background-color,opacity,transform] duration-150 active:scale-[0.96] whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100';
 
 export default function ServerConsoleTab({ server }: { server: ServerView }) {
   const { upsertServer, refresh } = usePanel();
@@ -277,12 +277,12 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
 
   const badgeClass =
     status === 'running'
-      ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/25'
+      ? 'bg-emerald-500/15 text-emerald-400'
       : status === 'error'
-      ? 'bg-red-500/10 text-red-400 border-red-500/25'
+      ? 'bg-red-500/15 text-red-400'
       : status === 'starting'
-      ? 'bg-amber-500/10 text-amber-400 border-amber-500/25'
-      : 'bg-zinc-800/80 text-zinc-400 border-zinc-700/80';
+      ? 'bg-amber-500/15 text-amber-400'
+      : 'bg-white/10 text-zinc-300';
 
   const runs = server.runs;
   const maxDuration = Math.max(1, ...runs.map((r) => r.durationSeconds ?? 0));
@@ -295,7 +295,7 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
           type="button"
           disabled={!canStart}
           onClick={() => runPower('start')}
-          className={`${powerBtn} bg-emerald-600 hover:bg-emerald-700`}
+          className={`${powerBtn} bg-emerald-600 hover:bg-emerald-500`}
         >
           <Play className="w-3 h-3 shrink-0 fill-white text-white" />
           <span>Start</span>
@@ -304,7 +304,7 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
           type="button"
           disabled={!canRestart}
           onClick={() => runPower('restart')}
-          className={`${powerBtn} bg-amber-600 hover:bg-amber-700`}
+          className={`${powerBtn} bg-amber-600 hover:bg-amber-500`}
         >
           <RotateCw className="w-3 h-3 shrink-0" />
           <span>Restart</span>
@@ -313,7 +313,7 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
           type="button"
           disabled={!canStop}
           onClick={() => runPower('stop')}
-          className={`${powerBtn} bg-zinc-700 hover:bg-zinc-600`}
+          className={`${powerBtn} bg-fill-strong !text-text-primary hover:bg-border-alpha-33`}
         >
           <Square className="w-3 h-3 shrink-0" />
           <span>Stop</span>
@@ -322,7 +322,7 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
           type="button"
           disabled={!canKill}
           onClick={() => runPower('kill')}
-          className={`${powerBtn} bg-red-600 hover:bg-red-700`}
+          className={`${powerBtn} bg-red-600 hover:bg-red-500`}
           title={isAgent ? 'Matikan paksa proses di komputermu' : 'Batalkan paksa run di GitHub Actions'}
         >
           <Skull className="w-3 h-3 shrink-0" />
@@ -330,12 +330,13 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
         </button>
       </div>
 
-      <div className="bg-[#09090B] border border-zinc-200 dark:border-zinc-800 rounded-lg overflow-hidden flex flex-col">
-        <div className="px-3 sm:px-4 py-2 bg-[#111114] border-b border-zinc-800 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+      <div className="bg-[#09090B] ring-1 ring-border-alpha-14 rounded-item overflow-hidden flex flex-col">
+        <div className="px-3 sm:px-4 py-2 bg-[#111114] border-b border-white/[0.06] flex flex-wrap items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-2 text-xs font-mono">
             <span
-              className={`inline-flex items-center font-medium uppercase px-2 py-0.5 rounded text-[11px] border ${badgeClass}`}
+              className={`inline-flex items-center gap-1.5 font-medium uppercase px-2.5 py-1 rounded-full text-[10.5px] tracking-wide leading-none ${badgeClass}`}
             >
+              <span className={`w-1.5 h-1.5 rounded-full bg-current ${status === 'starting' ? 'pulse-dot' : ''}`} />
               {statusLabel(status)}
             </span>
             {isAgent && (
@@ -416,7 +417,7 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
               type="button"
               onClick={jumpToBottom}
               aria-label="Scroll console ke bawah"
-              className="absolute bottom-3 right-3 h-7 px-2.5 rounded bg-zinc-800/90 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 text-[11px] font-medium inline-flex items-center gap-1 shadow-md cursor-pointer transition-colors"
+              className="absolute bottom-3 right-3 h-7 px-2.5 rounded-control bg-white/10 hover:bg-white/15 backdrop-blur-md text-zinc-100 text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer transition-[background-color,transform] active:scale-[0.96]"
             >
               <ArrowDown className="w-3 h-3" />
               <span>Scroll to bottom</span>
@@ -426,7 +427,7 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
 
         <form
           onSubmit={(e) => void sendInput(e)}
-          className={`border-t border-zinc-800/90 bg-[#0C0C0E] px-3 sm:px-3.5 h-10 flex items-center gap-2 font-mono text-xs ${
+          className={`border-t border-white/[0.06] bg-[#0C0C0E] px-3 sm:px-3.5 h-10 flex items-center gap-2 font-mono text-xs ${
             canType ? '' : 'opacity-60 cursor-not-allowed'
           }`}
         >
@@ -458,7 +459,7 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
 
       <div className="space-y-3">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3">
-          <div className={`${cardClass} px-3.5 py-2.5 min-w-0`}>
+          <div className={`${cardClass} stagger-in px-3.5 py-2.5 min-w-0`}>
             <div className={statLabel}>Repo</div>
             <div className={statValue}>
               <a href={server.repoUrl} target="_blank" rel="noreferrer" className="hover:underline">
@@ -466,11 +467,11 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
               </a>
             </div>
           </div>
-          <div className={`${cardClass} px-3.5 py-2.5 min-w-0`}>
+          <div className={`${cardClass} stagger-in px-3.5 py-2.5 min-w-0`}>
             <div className={statLabel}>Uptime</div>
             <div className={statValue}>{formatDuration(uptime)}</div>
           </div>
-          <div className={`${cardClass} px-3.5 py-2.5 min-w-0`}>
+          <div className={`${cardClass} stagger-in px-3.5 py-2.5 min-w-0`}>
             <div className={statLabel}>{isAgent ? 'Batas Waktu' : 'Sisa Waktu Job'}</div>
             <div className={statValue}>
               {isAgent ? (
@@ -478,27 +479,27 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
               ) : (
                 <>
                   {remaining === null ? '—' : formatDuration(remaining)}{' '}
-                  <span className="text-xs font-normal text-zinc-500 dark:text-zinc-400">/ 6h</span>
+                  <span className="text-xs font-normal text-text-tertiary">/ 6h</span>
                 </>
               )}
             </div>
           </div>
-          <div className={`${cardClass} px-3.5 py-2.5 min-w-0`}>
+          <div className={`${cardClass} stagger-in px-3.5 py-2.5 min-w-0`}>
             <div className={statLabel}>Run Terakhir</div>
             <div className={statValue}>
               {run ? `#${run.number}` : '—'}{' '}
-              <span className="text-xs font-normal text-zinc-500 dark:text-zinc-400">{run?.event ?? ''}</span>
+              <span className="text-xs font-normal text-text-tertiary">{run?.event ?? ''}</span>
             </div>
           </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
           <div className={`${cardClass} p-3.5 sm:p-4 flex flex-col gap-2 min-w-0`}>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
               Durasi Run
             </h3>
             {chartRuns.length === 0 ? (
-              <div className="h-28 flex items-center justify-center text-xs text-zinc-500">Belum ada data</div>
+              <div className="h-28 flex items-center justify-center text-xs text-text-tertiary">Belum ada data</div>
             ) : (
               <div className="h-28 flex items-end gap-1.5">
                 {chartRuns.map((r) => (
@@ -508,24 +509,24 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
                     className="flex-1 h-full flex items-end"
                   >
                     <div
-                      className={`w-full rounded-sm ${runDotClass(r)} opacity-80`}
+                      className={`w-full rounded-t-[4px] ${runDotClass(r)} opacity-80 hover:opacity-100 transition-opacity`}
                       style={{ height: `${Math.max(6, ((r.durationSeconds ?? 0) / maxDuration) * 100)}%` }}
                     />
                   </div>
                 ))}
               </div>
             )}
-            <div className="text-[11px] text-zinc-500 font-mono">maks {formatShortDuration(maxDuration)}</div>
+            <div className="text-[11px] text-text-tertiary font-mono">maks {formatShortDuration(maxDuration)}</div>
           </div>
 
           <div className={`${cardClass} p-3.5 sm:p-4 flex flex-col gap-2 min-w-0 lg:col-span-2`}>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
               Riwayat Run
             </h3>
             {runs.length === 0 ? (
-              <div className="py-6 text-center text-xs text-zinc-500">Belum pernah dijalankan.</div>
+              <div className="py-6 text-center text-xs text-text-tertiary">Belum pernah dijalankan.</div>
             ) : (
-              <ul className="divide-y divide-zinc-200 dark:divide-zinc-800">
+              <ul className="divide-y divide-border-alpha-14">
                 {runs.slice(0, 6).map((r) => (
                   <li key={r.id} className="py-1.5 flex items-center gap-3 text-xs">
                     <span className={`w-2 h-2 rounded-full shrink-0 ${runDotClass(r)}`} />
@@ -537,11 +538,11 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
                     >
                       #{r.number}
                     </a>
-                    <span className="text-zinc-500 truncate min-w-0 flex-1">
+                    <span className="text-text-tertiary truncate min-w-0 flex-1">
                       {runLabel(r)} · {r.event}
                     </span>
-                    <span className="font-mono text-zinc-500 shrink-0">{formatShortDuration(r.durationSeconds)}</span>
-                    <span className="text-zinc-500 shrink-0 hidden sm:inline w-20 text-right">
+                    <span className="font-mono text-text-tertiary shrink-0">{formatShortDuration(r.durationSeconds)}</span>
+                    <span className="text-text-tertiary shrink-0 hidden sm:inline w-20 text-right">
                       {timeAgo(r.updatedAt ?? r.createdAt)}
                     </span>
                   </li>
