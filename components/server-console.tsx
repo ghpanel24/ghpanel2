@@ -60,12 +60,12 @@ function runLabel(run: RunSummary): string {
   }
 }
 
-const cardClass = 'bg-zinc-50 dark:bg-zinc-900/55 border border-zinc-200 dark:border-zinc-800 rounded-lg';
-const statLabel = 'text-[11px] font-medium text-zinc-500 dark:text-zinc-400 truncate';
+const cardClass = 'bg-fill-subtle/55 border border-border-alpha-14 rounded-item';
+const statLabel = 'text-[11px] font-medium text-text-tertiary truncate';
 const statValue =
-  'text-sm sm:text-[15px] font-mono font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums mt-0.5 truncate';
+  'text-sm sm:text-[15px] font-mono font-semibold text-text-primary tabular-nums mt-0.5 truncate';
 const powerBtn =
-  'h-8 w-full px-1.5 sm:px-3 rounded text-white font-medium inline-flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer transition-colors whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed';
+  'h-8 w-full px-1.5 sm:px-3 rounded-control text-white font-medium inline-flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer transition-colors whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed';
 
 export default function ServerConsoleTab({ server }: { server: ServerView }) {
   const { upsertServer, refresh } = usePanel();
@@ -322,7 +322,7 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
           type="button"
           disabled={!canKill}
           onClick={() => runPower('kill')}
-          className={`${powerBtn} bg-red-600 hover:bg-red-700`}
+          className={`${powerBtn} bg-accent-primary hover:opacity-90`}
           title={isAgent ? 'Matikan paksa proses di komputermu' : 'Batalkan paksa run di GitHub Actions'}
         >
           <Skull className="w-3 h-3 shrink-0" />
@@ -330,11 +330,11 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
         </button>
       </div>
 
-      <div className="bg-[#09090B] border border-zinc-200 dark:border-zinc-800 rounded-lg overflow-hidden flex flex-col">
+      <div className="bg-[#09090B] border border-border-alpha-14 rounded-item overflow-hidden flex flex-col">
         <div className="px-3 sm:px-4 py-2 bg-[#111114] border-b border-zinc-800 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-2 text-xs font-mono">
             <span
-              className={`inline-flex items-center font-medium uppercase px-2 py-0.5 rounded text-[11px] border ${badgeClass}`}
+              className={`inline-flex items-center font-medium uppercase px-2 py-0.5 rounded-control text-[11px] border ${badgeClass}`}
             >
               {statusLabel(status)}
             </span>
@@ -416,7 +416,7 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
               type="button"
               onClick={jumpToBottom}
               aria-label="Scroll console ke bawah"
-              className="absolute bottom-3 right-3 h-7 px-2.5 rounded bg-zinc-800/90 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 text-[11px] font-medium inline-flex items-center gap-1 shadow-md cursor-pointer transition-colors"
+              className="absolute bottom-3 right-3 h-7 px-2.5 rounded-control bg-zinc-800/90 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 text-[11px] font-medium inline-flex items-center gap-1 shadow-md cursor-pointer transition-colors"
             >
               <ArrowDown className="w-3 h-3" />
               <span>Scroll to bottom</span>
@@ -478,7 +478,7 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
               ) : (
                 <>
                   {remaining === null ? '—' : formatDuration(remaining)}{' '}
-                  <span className="text-xs font-normal text-zinc-500 dark:text-zinc-400">/ 6h</span>
+                  <span className="text-xs font-normal text-text-tertiary">/ 6h</span>
                 </>
               )}
             </div>
@@ -487,14 +487,14 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
             <div className={statLabel}>Run Terakhir</div>
             <div className={statValue}>
               {run ? `#${run.number}` : '—'}{' '}
-              <span className="text-xs font-normal text-zinc-500 dark:text-zinc-400">{run?.event ?? ''}</span>
+              <span className="text-xs font-normal text-text-tertiary">{run?.event ?? ''}</span>
             </div>
           </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
           <div className={`${cardClass} p-3.5 sm:p-4 flex flex-col gap-2 min-w-0`}>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
               Durasi Run
             </h3>
             {chartRuns.length === 0 ? (
@@ -519,7 +519,7 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
           </div>
 
           <div className={`${cardClass} p-3.5 sm:p-4 flex flex-col gap-2 min-w-0 lg:col-span-2`}>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
               Riwayat Run
             </h3>
             {runs.length === 0 ? (
