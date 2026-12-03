@@ -1,4 +1,36 @@
 <div align="center">
+<<<<<<< HEAD
+
+# ghpanel
+
+**Panel multi-user di atas GitHub Actions.**
+Masuk dengan GitHub, lalu repo dan Actions milikmu jadi server bot-mu.
+
+![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=nodedotjs&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
+
+[Fitur](#fitur) ·
+[Tampilan](#tampilan) ·
+[Mulai cepat](#mulai-cepat) ·
+[Deploy](#deploy) ·
+[Cara kerja](#cara-kerja) ·
+[Batasan](#batasan)
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dashboard-dark.png">
+  <img src="docs/screenshots/dashboard-light.png" alt="Daftar Server ghpanel" width="900">
+</picture>
+
+</div>
+
+<br>
+=======
+>>>>>>> 9957a73 (0.1.8)
 
 # ghpanel
 
@@ -29,7 +61,7 @@ Masuk dengan GitHub, lalu repo dan Actions milikmu jadi server bot-mu.
 
 <br>
 
-Panel bergaya **cmnty**. Panel jalan di hosting Node.js (mis. Wispbyte). Tiap user **masuk dengan akun GitHub-nya**,
+Panel bergaya **Ghpanel**. Panel jalan di hosting Node.js (mis. Wispbyte). Tiap user **masuk dengan akun GitHub-nya**,
 lalu repo dan GitHub Actions milik user itu jadi **server-nya**. Panel bukan VPS: panel hanya mengatur repo dan workflow lewat API GitHub.
 
 ## Daftar isi
@@ -389,3 +421,19 @@ docs/screenshots/     gambar untuk README
 public/agent.mjs      agent komputer sendiri
 workflow-templates/   template workflow GitHub Actions
 ```
+<<<<<<< HEAD
+=======
+
+## Tampilan (UI kit)
+
+Gaya UI diambil dari app desktop: font SF Pro (`public/fonts/SF-Pro.woff2`), token warna terang/gelap,
+aksen pistachio, panel kaca, dan animasi halus. Semua token ada di `app/globals.css`; komponen dasar
+(Button, ToggleSwitch, SegmentedControl, TextInput, Panel, Badge, Dialog) ada di `components/ui.tsx`.
+
+## Grafik resource (mode Komputer Sendiri / HP)
+
+Kalau server jalan lewat agent, di bawah console tampil grafik CPU, Memory, dan Network. Agent
+mengukur seluruh komputer atau HP (bukan hanya proses bot) dan mengirimnya tiap 3 detik.
+Di Linux/Android data dibaca dari `/proc`, di Windows dan macOS dari `netstat`. Angka yang tidak bisa
+dibaca perangkat (mis. jaringan di Android yang membatasi `/proc`) tampil "—". Matikan dengan `--no-stats`.
+>>>>>>> 9957a73 (0.1.8)
