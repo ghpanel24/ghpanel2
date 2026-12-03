@@ -389,8 +389,6 @@ docs/screenshots/     gambar untuk README
 public/agent.mjs      agent komputer sendiri
 workflow-templates/   template workflow GitHub Actions
 ```
-<<<<<<< HEAD
-=======
 
 ## Tampilan (UI kit)
 
