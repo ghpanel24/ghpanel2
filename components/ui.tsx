@@ -213,11 +213,8 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(function T
 
 /* ───────────── Panel ───────────── */
 
-<<<<<<< HEAD
-=======
 export const panelCard = 'rounded-item bg-fill-subtle border border-border-alpha-14';
 
->>>>>>> 9957a73 (0.1.8)
 export function Panel({
   variant = 'fill',
   className,
@@ -228,11 +225,7 @@ export function Panel({
       className={cn(
         variant === 'glass' && 'glass rounded-panel',
         variant === 'fill' && 'rounded-item bg-fill',
-<<<<<<< HEAD
-        variant === 'card' && 'rounded-item bg-fill-subtle border border-border-alpha-14',
-=======
         variant === 'card' && panelCard,
->>>>>>> 9957a73 (0.1.8)
         className
       )}
       {...rest}

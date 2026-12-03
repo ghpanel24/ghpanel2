@@ -62,15 +62,6 @@ function runLabel(run: RunSummary): string {
   }
 }
 
-<<<<<<< HEAD
-const cardClass = 'bg-fill-subtle/55 border border-border-alpha-14 rounded-item';
-const statLabel = 'text-[11px] font-medium text-text-tertiary truncate';
-const statValue =
-  'text-sm sm:text-[15px] font-mono font-semibold text-text-primary tabular-nums mt-0.5 truncate';
-const powerBtn =
-  'h-8 w-full px-1.5 sm:px-3 rounded-control text-white font-medium inline-flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer transition-colors whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed';
-=======
->>>>>>> 9957a73 (0.1.8)
 
 function StatCard({ label, index, children }: { label: string; index: number; children: React.ReactNode }) {
   return (
@@ -325,10 +316,6 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
           className="w-full"
           disabled={!canKill}
           onClick={() => runPower('kill')}
-<<<<<<< HEAD
-          className={`${powerBtn} bg-accent-primary hover:opacity-90`}
-=======
->>>>>>> 9957a73 (0.1.8)
           title={isAgent ? 'Matikan paksa proses di komputermu' : 'Batalkan paksa run di GitHub Actions'}
         >
           <Skull className="w-3 h-3" />
@@ -336,19 +323,10 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
         </Button>
       </Panel>
 
-<<<<<<< HEAD
-      <div className="bg-[#09090B] border border-border-alpha-14 rounded-item overflow-hidden flex flex-col">
-        <div className="px-3 sm:px-4 py-2 bg-[#111114] border-b border-zinc-800 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
-          <div className="flex items-center gap-2 text-xs font-mono">
-            <span
-              className={`inline-flex items-center font-medium uppercase px-2 py-0.5 rounded-control text-[11px] border ${badgeClass}`}
-            >
-=======
       <div className="dark bg-bg-surface text-text-primary ring-1 ring-border-alpha-14 rounded-item overflow-hidden flex flex-col">
         <div className="px-3 sm:px-4 py-2 bg-bg-elevated border-b border-border-alpha-14 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-2 text-xs font-mono">
             <Badge tone={statusTone} dot pulse={status === 'starting'} className="uppercase tracking-wide">
->>>>>>> 9957a73 (0.1.8)
               {statusLabel(status)}
             </Badge>
             {isAgent && (
@@ -430,11 +408,7 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
               size="sm"
               onClick={jumpToBottom}
               aria-label="Scroll console ke bawah"
-<<<<<<< HEAD
-              className="absolute bottom-3 right-3 h-7 px-2.5 rounded-control bg-zinc-800/90 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 text-[11px] font-medium inline-flex items-center gap-1 shadow-md cursor-pointer transition-colors"
-=======
               className="absolute bottom-3 right-3 !h-7 !px-2.5 text-[11px]"
->>>>>>> 9957a73 (0.1.8)
             >
               <ArrowDown className="w-3 h-3" />
               <span>Scroll to bottom</span>
@@ -473,47 +447,6 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
 
       <div className="space-y-3">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3">
-<<<<<<< HEAD
-          <div className={`${cardClass} px-3.5 py-2.5 min-w-0`}>
-            <div className={statLabel}>Repo</div>
-            <div className={statValue}>
-              <a href={server.repoUrl} target="_blank" rel="noreferrer" className="hover:underline">
-                {server.repo}
-              </a>
-            </div>
-          </div>
-          <div className={`${cardClass} px-3.5 py-2.5 min-w-0`}>
-            <div className={statLabel}>Uptime</div>
-            <div className={statValue}>{formatDuration(uptime)}</div>
-          </div>
-          <div className={`${cardClass} px-3.5 py-2.5 min-w-0`}>
-            <div className={statLabel}>{isAgent ? 'Batas Waktu' : 'Sisa Waktu Job'}</div>
-            <div className={statValue}>
-              {isAgent ? (
-                'Tanpa batas'
-              ) : (
-                <>
-                  {remaining === null ? '—' : formatDuration(remaining)}{' '}
-                  <span className="text-xs font-normal text-text-tertiary">/ 6h</span>
-                </>
-              )}
-            </div>
-          </div>
-          <div className={`${cardClass} px-3.5 py-2.5 min-w-0`}>
-            <div className={statLabel}>Run Terakhir</div>
-            <div className={statValue}>
-              {run ? `#${run.number}` : '—'}{' '}
-              <span className="text-xs font-normal text-text-tertiary">{run?.event ?? ''}</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
-          <div className={`${cardClass} p-3.5 sm:p-4 flex flex-col gap-2 min-w-0`}>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
-              Durasi Run
-            </h3>
-=======
           <StatCard label="Repo" index={0}>
             <a href={server.repoUrl} target="_blank" rel="noreferrer" className="hover:underline">
               {server.repo}
@@ -541,7 +474,6 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
           <Panel variant="card" className="stagger-in p-3.5 sm:p-4 flex flex-col gap-3 min-w-0" style={{ '--i': 4 } as React.CSSProperties}>
             <SectionTitle>Durasi Run</SectionTitle>
->>>>>>> 9957a73 (0.1.8)
             {chartRuns.length === 0 ? (
               <div className="h-28 flex items-center justify-center text-xs text-text-tertiary">Belum ada data</div>
             ) : (
@@ -563,15 +495,8 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
             <div className="px-3 text-[11px] text-text-tertiary font-mono">maks {formatShortDuration(maxDuration)}</div>
           </Panel>
 
-<<<<<<< HEAD
-          <div className={`${cardClass} p-3.5 sm:p-4 flex flex-col gap-2 min-w-0 lg:col-span-2`}>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
-              Riwayat Run
-            </h3>
-=======
           <Panel variant="card" className="stagger-in p-3.5 sm:p-4 flex flex-col gap-2 min-w-0 lg:col-span-2" style={{ '--i': 5 } as React.CSSProperties}>
             <SectionTitle>Riwayat Run</SectionTitle>
->>>>>>> 9957a73 (0.1.8)
             {runs.length === 0 ? (
               <div className="py-6 text-center text-xs text-text-tertiary">Belum pernah dijalankan.</div>
             ) : (
